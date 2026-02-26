@@ -5,7 +5,8 @@ class ServerConfig:
     def __init__(self) -> None:
         self.sse_port = int(os.getenv("MCP_SSE_PORT", "8000"))
         self.streamable_http_port = int(os.getenv("MCP_STREAMABLE_HTTP_PORT", "8080"))
-        self.zoekt_api_url = self._get_required_env("ZOEKT_API_URL")
+        # 提供默认值用于本地测试，实际使用时需要设置真实的ZOEKT_API_URL
+        self.zoekt_api_url = os.getenv("ZOEKT_API_URL", "http://localhost:8080")
 
     @staticmethod
     def _get_required_env(key: str) -> str:
